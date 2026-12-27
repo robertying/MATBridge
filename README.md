@@ -72,7 +72,7 @@ apps ──► "MATBridge" virtual device (6 ch, the system output; reports the 
 - **Sender.** The HDMI output is opened exclusively ("hog mode") with mixing off and the Dolby MAT format set, then fed raw bytes. When it stops, everything is put back. On an underrun the output gets a pre-encoded *silent* MAT burst instead of nothing, so the receiver stays locked rather than clicking while it re-syncs.
 - **Clock drift.** The virtual device and the HDMI output run on different clocks. The difference is absorbed by dropping or repeating single samples before encoding, under a proportional controller capped at ±1000 ppm. In practice that's a few hundred samples while it settles after start, then close to none. This is the only place samples are changed.
 - **Real-time.** The capture and output callbacks don't allocate memory or take locks. The encoder thread runs with real-time scheduling and joins the audio device's IO workgroup.
-- **Virtual device.** It's [BlackHole](https://github.com/ExistentialAudio/BlackHole) v0.7.2, built with 6 output channels (no input side) at 48, 96 and 192 kHz, plus three small patches: `driver/reported-output-latency.patch`, described under [Latency and lip sync](#latency-and-lip-sync); `driver/shared-memory-mix.patch`, which publishes the mix for capture (layout in `Sources/CTrueHD/matbridge_shm.h`); and `driver/hdmi-passthrough.patch`, which makes it report HDMI and list the TV's Dolby formats (see [Apple Music hand-off](#apple-music-hand-off)). Its speaker layout defaults to L R C LFE Ls Rs; MATBridge reads it and maps channels by speaker, not by number.
+- **Virtual device.** It's [BlackHole](https://github.com/ExistentialAudio/BlackHole) v0.7.3, built with 6 output channels (no input side) at 48, 96 and 192 kHz, plus three small patches: `driver/reported-output-latency.patch`, described under [Latency and lip sync](#latency-and-lip-sync); `driver/shared-memory-mix.patch`, which publishes the mix for capture (layout in `Sources/CTrueHD/matbridge_shm.h`); and `driver/hdmi-passthrough.patch`, which makes it report HDMI and list the TV's Dolby formats (see [Apple Music hand-off](#apple-music-hand-off)). Its speaker layout defaults to L R C LFE Ls Rs; MATBridge reads it and maps channels by speaker, not by number.
 
 ## Apple Music hand-off
 
@@ -210,7 +210,7 @@ Sources/MATBridge/       Swift: CoreAudio helpers, capture, HDMI sender, pipelin
                          (Bridge, MusicLog, Router), recovery
 docs/design.md           how the system mix reaches MATBridge, how Apple Music's Atmos passthrough works, and the
                          alternatives that were measured
-driver/                  patches for the virtual device (BlackHole v0.7.2 is downloaded at build time)
+driver/                  patches for the virtual device (BlackHole v0.7.3 is downloaded at build time)
 scripts/                 build-driver, install-driver, install, uninstall, make-channel-test
 prototype/bitsend.swift  the original proof of concept: plays a pre-encoded IEC 61937 file bit-exact
 ```

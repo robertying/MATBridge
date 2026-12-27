@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Builds the "MATBridge" virtual audio device: BlackHole v0.7.2 (GPL-3.0, github.com/ExistentialAudio/BlackHole)
+# Builds the "MATBridge" virtual audio device: BlackHole v0.7.3 (GPL-3.0, github.com/ExistentialAudio/BlackHole)
 # with 6 channels at 48/96/192 kHz (MATBridge runs it at its --rate, 48 kHz by default), and
 # driver/reported-output-latency.patch, which makes the device tell apps
 # how late its audio is actually heard (so video players delay the picture to match), without adding any delay,
@@ -20,8 +20,8 @@ set -euo pipefail
 cd "${0:A:h}/.."
 latency_ms=${1:-98}
 identity=${2:-}
-tag=v0.7.2
-commit=561d934c77a1fa64987e01ccabe890fed30e181f   # v0.7.2; the driver runs inside coreaudiod, so a moved tag must not slip in
+tag=v0.7.3
+commit=fd80bb03a7e64de91f95698acff67168d28ab195   # v0.7.3; the driver runs inside coreaudiod, so a moved tag must not slip in
 root=$PWD/driver/build
 src=$root/BlackHole
 
